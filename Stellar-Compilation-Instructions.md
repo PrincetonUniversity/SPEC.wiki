@@ -1,5 +1,5 @@
-## Python wrapper steps
-
+## Python wrapper
+Below are the steps to build python wrappers for SPEC on stellar.
 
 1. Needed modules are 1) hdf5/gcc/1.10.6 2) intel-mkl/2021.1.1, 3) openmpi/gcc/4.1.0 4) anaconda3/2021.5. 
    ---
@@ -66,3 +66,28 @@
    ```
    conda install mpi4py
    ```
+
+## SPEC executable.
+The python wrapper builds spec executable but it gets installed at an obscure location. If you mainly want SPEC executable `xspec`, the steps are similar.
+1. Load the required modules. Refer to the first step in the python wrapper instructions.
+2. Clone the SPEC repo and make SPEC as working directory. Refer to the 5th step above.
+3. Run the cmake configuration by running
+   ```
+   cmake -Bbuild -S . -DCMAKE_C_COMPILER=mpicc -DCMAKE_CXX_COMPILER=mpicxx -DCMAKE_Fortran_COMPILER=mpifort -DBLA_VENDOR=Intel10_64lp \
+   -DHDF5_ROOT=/usr/local/hdf5/gcc/1.10.6 -DHDF5_PREFER_PARALLEL=False -DCMAKE_INSTALL_PREFIX=<SPEC_install_location>
+   ```
+   Please note SPEC gets installed at `<SPEC_install_location>/bin`, where `<SPEC_install_location>` is the folder of your choice. Building of SPEC library will be done in the folder `build`, where all the intermediary compilation files will be located.
+4. Compile the code by running
+   ```
+   cmake --build build
+   ```
+   This command will invoke `make` build generator. Alternatively, you can switch to build folder and run make utility manually.
+   ```
+   cd build
+   make
+   ```
+5. Install the SPEC executable by running
+   ```
+   cmake --install build
+   ```
+   SPEC library gets installed `<SPEC_install_location>/lib` and SPEC executable get installed at `<SPEC_install_location>/bin`
