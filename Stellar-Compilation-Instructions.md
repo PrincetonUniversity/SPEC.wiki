@@ -1,7 +1,11 @@
 ## Python wrapper
 Below are the steps to build python wrappers for SPEC on stellar.
 
-1. Needed modules are 1) hdf5/gcc/1.10.6 2) intel-mkl/2021.1.1, 3) openmpi/gcc/4.1.0 4) anaconda3/2021.5. 
+1. Needed modules are 
+   > i. hdf5/gcc/1.10.6 
+   > ii. intel-mkl/2021.1.1 
+   > iii. openmpi/gcc/4.1.0 
+   > iv. anaconda3/2021.5. 
    ---
    **Note**
 
